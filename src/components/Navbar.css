@@ -1,0 +1,203 @@
+/* ============================================
+   NAVBAR — Secttre Pattern
+   Mobile: primary-color bar + collapsible links
+   Desktop: static inline, transparent overlay
+   ============================================ */
+
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 9;
+  isolation: isolate;
+  width: 100%;
+}
+
+/* ── Mobile header bar ── */
+.nav__header {
+  padding: 1rem;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--primary-color);
+}
+
+/* Scrolled: white bar on desktop */
+.navbar--scrolled .nav__header-inner {
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+/* ── Logo ── */
+.navbar__logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none;
+}
+
+.logo-mark {
+  width: 36px; height: 28px;
+  flex-shrink: 0;
+}
+
+.logo-text { display: flex; flex-direction: column; line-height: 1; }
+.logo-text__brand {
+  font-size: 1.15rem; font-weight: 700; font-style: italic;
+  color: var(--white);
+  letter-spacing: 0.05em;
+}
+.logo-text__full {
+  font-size: 8px; font-weight: 400;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px;
+}
+
+/* ── Hamburger ── */
+.nav__menu__btn {
+  font-size: 1.5rem;
+  color: var(--white);
+  cursor: pointer;
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+/* ── Mobile dropdown links ── */
+.nav__links {
+  position: absolute;
+  top: 68px; left: 0;
+  width: 100%;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1.5rem;
+  background-color: var(--extra-light);
+  transition: transform 0.45s ease;
+  z-index: -1;
+  transform: translateY(-100%);
+}
+.nav__links.open { transform: translateY(0); }
+
+.nav__links a {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: 0.3s;
+}
+.nav__links a:hover { color: var(--primary-color-dark); }
+.nav__links a.active { color: var(--primary-color-dark); text-decoration: underline; }
+
+/* ── Desktop CTA button (hidden mobile) ── */
+.nav__btns { display: none; }
+
+/* ──────────────────────────────
+   DESKTOP (>768px) — Secttre style
+   nav becomes inline inside header
+   ────────────────────────────── */
+@media (min-width: 769px) {
+  .navbar {
+    position: fixed;
+  }
+
+  .nav__header {
+    padding: 1.25rem 1rem;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    background: transparent;
+    flex: 1;
+  }
+
+  /* Transparent by default, white when scrolled */
+  .navbar::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: transparent;
+    transition: background 0.3s;
+    z-index: -1;
+  }
+  .navbar--scrolled::before {
+    background: rgba(255,255,255,0.97);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+  }
+
+  /* Desktop wrapper: full-width colored bar for non-home pages */
+  .navbar--solid::before {
+    background: var(--primary-color);
+  }
+  .navbar--solid .logo-text__brand { color: var(--white); }
+  .navbar--solid .nav__links a { color: var(--white); }
+  .navbar--solid .nav__btns .btn {
+    background: var(--white);
+    color: var(--primary-color);
+  }
+
+  /* Scrolled overrides solid */
+  .navbar--solid.navbar--scrolled::before {
+    background: rgba(255,255,255,0.97);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+  }
+  .navbar--solid.navbar--scrolled .logo-text__brand { color: var(--text-dark); }
+  .navbar--solid.navbar--scrolled .nav__links a { color: var(--text-dark); }
+  .navbar--solid.navbar--scrolled .nav__links a:hover { color: var(--primary-color); }
+
+  /* Layout: logo | links | btn */
+  .navbar-desktop-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    height: var(--nav-h);
+  }
+
+  .nav__header {
+    padding: 0;
+    background: transparent;
+    flex: 1;
+  }
+
+  .logo-text__brand { color: var(--white); }
+
+  .nav__menu__btn { display: none; }
+
+  .nav__links {
+    position: static;
+    padding: 0;
+    flex-direction: row;
+    gap: 2rem;
+    background: transparent;
+    transform: none;
+    z-index: auto;
+  }
+
+  .nav__links a { color: var(--white); font-size: 0.95rem; }
+  .nav__links a:hover { color: rgba(255,255,255,0.75); }
+
+  /* When scrolled, dark links */
+  .navbar--scrolled .logo-text__brand { color: var(--text-dark); }
+  .navbar--scrolled .nav__links a { color: var(--text-dark); }
+  .navbar--scrolled .nav__links a:hover { color: var(--primary-color); }
+  .navbar--scrolled .nav__btns .btn {
+    background: var(--primary-color);
+    color: var(--white);
+  }
+
+  .nav__btns {
+    display: flex;
+    flex: 0 0 auto;
+  }
+  .nav__btns .btn {
+    color: var(--primary-color);
+    background: var(--white);
+    font-size: 0.9rem;
+    padding: 0.65rem 1.25rem;
+  }
+  .nav__btns .btn:hover { background: var(--extra-light); }
+}

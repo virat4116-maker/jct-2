@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+  <!-- Diagonal grid creating diamonds -->
+  <line x1="0" y1="0" x2="80" y2="80" stroke="#fff" stroke-opacity="0.06" stroke-width="0.8"/>
+  <line x1="80" y1="0" x2="0" y2="80" stroke="#fff" stroke-opacity="0.06" stroke-width="0.8"/>
+  <line x1="-40" y1="0" x2="40" y2="80" stroke="#fff" stroke-opacity="0.04" stroke-width="0.8"/>
+  <line x1="40" y1="0" x2="120" y2="80" stroke="#fff" stroke-opacity="0.04" stroke-width="0.8"/>
+  <line x1="0" y1="-40" x2="80" y2="40" stroke="#fff" stroke-opacity="0.04" stroke-width="0.8"/>
+  <line x1="0" y1="40" x2="80" y2="120" stroke="#fff" stroke-opacity="0.04" stroke-width="0.8"/>
+  <!-- Diamond outline at center -->
+  <polygon points="40,10 70,40 40,70 10,40" fill="none" stroke="#fff" stroke-opacity="0.07" stroke-width="0.8"/>
+  <!-- Dot at intersections -->
+  <circle cx="40" cy="0" r="1.5" fill="#fff" fill-opacity="0.12"/>
+  <circle cx="80" cy="40" r="1.5" fill="#fff" fill-opacity="0.12"/>
+  <circle cx="40" cy="80" r="1.5" fill="#fff" fill-opacity="0.12"/>
+  <circle cx="0" cy="40" r="1.5" fill="#fff" fill-opacity="0.12"/>
+  <circle cx="40" cy="40" r="2" fill="#fff" fill-opacity="0.08"/>
+</svg>

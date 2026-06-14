@@ -1,0 +1,17 @@
+/* Gallery Page */
+.page-padded { padding-top: var(--nav-h); }
+
+.gallery-grid { display: grid; gap: 1rem; }
+.gallery-item {
+  background: var(--extra-light);
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (min-width: 540px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 768px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
